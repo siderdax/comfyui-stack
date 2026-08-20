@@ -56,6 +56,10 @@ docker compose up -d
 # check: http://localhost:8188
 ```
 
+To build a different ComfyUI version, copy `.env.example` to `.env` and set
+`COMFYUI_VERSION` (or pass it inline: `COMFYUI_VERSION=v0.34.0 docker compose build`).
+Default is `v0.33.1`.
+
 If you need custom nodes, add this line under `volumes:` in `docker-compose.yml` and
 clone them into `volumes/custom_nodes/`:
 
@@ -99,19 +103,6 @@ reproduce this — the optional key is simply absent, so the server falls back t
 default. It's a trap that only fires on the UI path, so it has to be caught at
 conversion time.
 
-### Audio generation (MMAudio) — removed 2026-08-09
-
-The following were deleted. This stack currently has no audio generation feature.
-
-- `volumes/models/mmaudio/` (~5.3GB)
-- `volumes/custom_nodes/ComfyUI-MMAudio/`
-- `workflows/wan22_i2v_audio_test_api.json`
-
-Existing output `volumes/output/wan22/video_audio_*.mp4` was left in place. To bring it
-back, restore the three items above (the pip dependencies are still in the image, so no
-rebuild is needed). The related pip block in `setup/Dockerfile` was left untouched since
-it overlaps with core dependencies — see the comment there.
-
 ### Operations
 
 ```bash
@@ -121,19 +112,6 @@ docker compose down                   # stop
 nvidia-smi                            # GPU utilization
 ```
 
-## Measurements
-
-As of the 2026-07 build:
-
-- 512×512, 33 frames (2s), LightX2V 4-step: ~3s per sampling stage, ~20s total (excluding model load)
-
-2026-08-09 verification:
-
-- `flf` at 512×512/49f — pixel-diffed the first/last output frames against the input
-  images to confirm they actually match: first frame vs. start image **1.90** (vs. end
-  image 59.11), last frame vs. end image **3.33** (vs. start image 58.11). The two input
-  images differ from each other by 58.66 — confirms both ends are correctly pinned.
-
 ## Troubleshooting
 
 | Symptom | Cause / fix |
@@ -141,7 +119,6 @@ As of the 2026-07 build:
 | `could not select device driver "nvidia"` | nvidia runtime not registered → run the `nvidia-ctk` command above |
 | `ModuleNotFoundError: torchaudio` | NGC 26.05 has no torchaudio → check the source-build step in `setup/Dockerfile` |
 | torchaudio CUDA version mismatch | official wheel (13.0) ≠ NGC torch (13.2) → don't install the wheel, keep the source build |
-| MMAudio node missing | removed entirely (model, node, workflow) on 2026-08-09 — see above |
 | `Failed to convert an input value to a INT value` when hitting Queue in the UI | the UI workflow's `widgets_values` still has a `None` in it — reconvert with `api2ui.py` |
 | `invalid TIFF header in EXIF data` | corrupted EXIF warning on the input image; decoding proceeds fine, safe to ignore |
 

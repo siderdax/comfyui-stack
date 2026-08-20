@@ -3,6 +3,8 @@ services:
     build:
       context: .
       dockerfile: setup/Dockerfile
+      args:
+        COMFYUI_VERSION: ${COMFYUI_VERSION:-v0.33.1}
     image: comfyui-dgx:latest
     container_name: comfyui
     restart: unless-stopped
