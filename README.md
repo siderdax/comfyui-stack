@@ -34,7 +34,7 @@ comfyui-stack/
 └── volumes/                       # entirely .gitignore'd (bind-mount targets only)
     ├── models/                    # diffusion_models, text_encoders, vae, loras
     ├── output/ input/ user/ cache/   # user/default/workflows/ = UI workflows
-    └── custom_nodes/              # add custom nodes here if needed (empty by default, not mounted in docker-compose)
+    └── custom_nodes/              # mounted by default; clone custom nodes in here (empty by default)
 ```
 
 Files needed for setup (container entrypoint, model download scripts, etc.) are kept
@@ -60,12 +60,9 @@ To build a different ComfyUI version, copy `.env.example` to `.env` and set
 `COMFYUI_VERSION` (or pass it inline: `COMFYUI_VERSION=v0.34.0 docker compose build`).
 Default is `v0.33.1`.
 
-If you need custom nodes, add this line under `volumes:` in `docker-compose.yml` and
-clone them into `volumes/custom_nodes/`:
-
-```yaml
-      - ./volumes/custom_nodes:/opt/ComfyUI/custom_nodes
-```
+`volumes/custom_nodes/` is bind-mounted by default (empty to start) — clone any custom
+node in there and `docker compose restart` to pick it up; `setup/entrypoint.sh`
+auto-installs each node's `requirements.txt` on startup.
 
 ## Usage
 
