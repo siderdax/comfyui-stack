@@ -1,0 +1,28 @@
+services:
+  comfyui:
+    build:
+      context: .
+      dockerfile: setup/Dockerfile
+    image: comfyui-dgx:latest
+    container_name: comfyui
+    restart: unless-stopped
+    ports:
+      - "8188:8188"
+    environment:
+      CUDA_CACHE_MAXSIZE: "4294967296"
+    volumes:
+      - ./volumes/models:/opt/ComfyUI/models
+      - ./volumes/output:/opt/ComfyUI/output
+      - ./volumes/input:/opt/ComfyUI/input
+      - ./volumes/user:/opt/ComfyUI/user
+      - ./volumes/cache:/opt/ComfyUI/cache
+    ulimits:
+      memlock: -1
+      core: 0
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu, compute, utility]
