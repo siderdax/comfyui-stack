@@ -28,6 +28,7 @@ comfyui-stack/
 │   └── download_scripts/
 │       ├── download-models.sh      # Wan 2.2 I2V A14B fp8 models (~37GB)
 │       ├── download-flux2.sh       # Flux2 dev fp8 + mistral3 encoder (~54GB)
+│       ├── download-qwen-image-2.1.sh  # Qwen-Image-2.1 int8 + qwen3vl-8b encoder + vae (~16GB)
 │       ├── download-h3.sh          # MiniMax H3 models
 │       └── download-wan22-t2v.sh   # Wan 2.2 T2V models
 ├── tools/api2ui.py                # converts an API-format workflow to the browser UI format
