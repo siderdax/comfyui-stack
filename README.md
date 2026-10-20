@@ -31,7 +31,6 @@ comfyui-stack/
 │       ├── download-qwen-image-2.1.sh  # Qwen-Image-2.1 int8 + qwen3vl-8b encoder + vae (~16GB)
 │       ├── download-h3.sh          # MiniMax H3 models
 │       └── download-wan22-t2v.sh   # Wan 2.2 T2V models
-├── workflows/                     # API-format sources of the FLUX.3 Klein UI workflows (T2I, multi-ref Edit)
 ├── tools/api2ui.py                # converts an API-format workflow to the browser UI format
 └── volumes/                       # entirely .gitignore'd (bind-mount targets only)
     ├── models/                    # diffusion_models, text_encoders, vae, loras
@@ -70,6 +69,8 @@ auto-installs each node's `requirements.txt` on startup.
 
 `download-flux3-klein.sh` pulls from a gated repo (FLUX Kommunity License v1.0). Accept
 the terms on the HF model page, create a read token, and add `HF_TOKEN=hf_...` to `.env`.
+The official bf16 workflows (T2I / I2I / multi-image, prompt upsampler built in, MIT) are
+in the UI list as `Official-Flux3-Klein-*`; sample images go in `volumes/input/`.
 Personal/non-commercial use is free; commercial output use needs annual revenue under
 US$5M. See the license for the restrictions (no using outputs to train other models, etc.).
 
