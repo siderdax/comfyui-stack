@@ -6,7 +6,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
         ffmpeg libgl1 libglib2.0-0 git \
     && rm -rf /var/lib/apt/lists/*
 
-ARG COMFYUI_VERSION=v0.33.1
+ARG COMFYUI_VERSION=v0.41.0
 RUN git clone --branch ${COMFYUI_VERSION} --depth 1 \
         https://github.com/comfyanonymous/ComfyUI.git /opt/ComfyUI
 

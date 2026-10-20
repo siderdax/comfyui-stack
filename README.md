@@ -23,11 +23,11 @@ sudo nvidia-ctk runtime configure --runtime=docker && sudo systemctl restart doc
 comfyui-stack/
 ├── docker-compose.yml             # GPU reservation, volumes, build config (dockerfile: setup/Dockerfile)
 ├── setup/
-│   ├── Dockerfile                  # NGC pytorch:26.05-py3 base + ComfyUI v0.33.1 + torchaudio built from source
+│   ├── Dockerfile                  # NGC pytorch:26.05-py3 base + ComfyUI v0.41.0 + torchaudio built from source
 │   ├── entrypoint.sh               # auto-installs custom node requirements, then launches ComfyUI
 │   └── download_scripts/
 │       ├── download-models.sh      # Wan 2.2 I2V A14B fp8 models (~37GB)
-│       ├── download-flux2.sh       # Flux2 dev fp8 + mistral3 encoder (~54GB)
+│       ├── download-flux3-klein.sh # FLUX.3 Klein bf16 + qwen3vl-4b encoder + prompt upsampler + vae (~39GB, needs HF_TOKEN)
 │       ├── download-qwen-image-2.1.sh  # Qwen-Image-2.1 int8 + qwen3vl-8b encoder + vae (~16GB)
 │       ├── download-h3.sh          # MiniMax H3 models
 │       └── download-wan22-t2v.sh   # Wan 2.2 T2V models
@@ -51,7 +51,7 @@ is built from source instead.
 
 ```bash
 cd ~/Projects/comfyui-stack
-./setup/download_scripts/download-models.sh   # run whichever download script(s) you need (download-flux2.sh, etc.)
+./setup/download_scripts/download-models.sh   # run whichever download script(s) you need (download-flux3-klein.sh, etc.)
 docker compose build                     # pulls the NGC base + compiles torchaudio (tens of minutes)
 docker compose up -d
 # check: http://localhost:8188
@@ -59,11 +59,18 @@ docker compose up -d
 
 To build a different ComfyUI version, copy `.env.example` to `.env` and set
 `COMFYUI_VERSION` (or pass it inline: `COMFYUI_VERSION=v0.34.0 docker compose build`).
-Default is `v0.33.1`.
+Default is `v0.41.0` (the first release with FLUX.3 Klein support).
 
 `volumes/custom_nodes/` is bind-mounted by default (empty to start) — clone any custom
 node in there and `docker compose restart` to pick it up; `setup/entrypoint.sh`
 auto-installs each node's `requirements.txt` on startup.
+
+### FLUX.3 Klein model access
+
+`download-flux3-klein.sh` pulls from a gated repo (FLUX Kommunity License v1.0). Accept
+the terms on the HF model page, create a read token, and add `HF_TOKEN=hf_...` to `.env`.
+Personal/non-commercial use is free; commercial output use needs annual revenue under
+US$5M. See the license for the restrictions (no using outputs to train other models, etc.).
 
 ## Usage
 
