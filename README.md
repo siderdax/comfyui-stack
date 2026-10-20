@@ -31,6 +31,7 @@ comfyui-stack/
 │       ├── download-qwen-image-2.1.sh  # Qwen-Image-2.1 int8 + qwen3vl-8b encoder + vae (~16GB)
 │       ├── download-h3.sh          # MiniMax H3 models
 │       └── download-wan22-t2v.sh   # Wan 2.2 T2V models
+├── workflows/                     # API-format sources of the FLUX.3 Klein UI workflows (T2I, multi-ref Edit)
 ├── tools/api2ui.py                # converts an API-format workflow to the browser UI format
 └── volumes/                       # entirely .gitignore'd (bind-mount targets only)
     ├── models/                    # diffusion_models, text_encoders, vae, loras
